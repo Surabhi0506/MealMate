@@ -1,15 +1,40 @@
+const db = require("./config/db");
+
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+
 const app = express();
 
+//Middleware
 app.use(cors());
 app.use(express.json());
 
-// Test route
+// Home route
 app.get("/", (req, res) => {
     res.send("MealMate Backend is Running!");
+});
+
+//Test database connection
+app.get("/test-db", async(req, res) => {
+    try {
+        const result = await db.query("SELECT NOW()");
+
+        res.status(200).json({
+            success: true,
+            message: "Database connected successfully!",
+            time: result.rows[0].now
+        });
+
+    } catch (error) {
+        console.error("Database connection error: ", error.message);
+
+        res.status(500).json({
+            success: false,
+            message: "Database connection failed"
+        });
+    }
 });
 
 // Start server

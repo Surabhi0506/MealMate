@@ -9,4 +9,13 @@ const pool = new Pool({
     port: process.env.DB_PORT
 });
 
+pool.connect()
+    .then((client) => {
+        console.log("PostgreSQL connected successfully!");
+        client.release();
+    })
+    .catch((error) => {
+        console.error("PostgreSQL connection failed: ", error.message);
+    });
+    
 module.exports = pool;
