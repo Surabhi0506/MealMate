@@ -44,31 +44,6 @@ function Home() {
                 "Check in with your nutritionist for support and updates as your needs change."
         }
     ];
-    // return (
-    //     <div className="homepage">
-
-    //         {/* NAVBAR */}
-    //         <header className="navbar">
-    //             <Link to="/" className="logo">
-    //                 MealMate
-    //             </Link>
-
-    //             <nav className="nav-links">
-    //                 <a href="#home">Home</a>
-    //                 <a href="#about">About Us</a>
-    //                 <a href="#how-it-works">How it works</a>
-    //             </nav>
-
-    //             <div className="nav-actions">
-    //                 <Link to="/login" className="login-link">
-    //                     Log In
-    //                 </Link>
-
-    //                 <Link to="/login" className="get-started">
-    //                     Get started
-    //                 </Link>
-    //             </div>
-    //         </header>
     return (
         <div className="homepage">
             {/* NAVBAR */}
