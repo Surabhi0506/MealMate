@@ -1,9 +1,31 @@
+GLOBAL RESET
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-
+/* HTML */
+html {
+  scroll-behavior: smooth;
+}
+/* BODY */
 body {
-    font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #194a38;
+  min-width: 320px;
+  min-height: 100vh;
+}
+/* LINKS */
+a {
+  cursor: pointer;
+}
+/*BUTTONS*/
+button {
+  font-family:inherit;
+  cursor: pointer;
+}
+/* IMAGES */
+img {
+  max-width: 100%;
 }
