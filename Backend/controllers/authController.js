@@ -2,6 +2,8 @@
 const db = require("../config/db");
 const bcrypt = require("bcrypt");
 
+const jwt = require("jsonwebtoken");
+
 // Register a new user
 const registerUser = async (req, res) => {
     try {
