@@ -117,4 +117,87 @@ const registerUser = async (req, res) => {
     }
 };
 
-module.exports = { registerUser };
+// ================= LOGIN USER =================
+
+const loginUser = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        // Check required fields
+        if (!email || !password) {
+            return res.status(400).json({
+                success: false,
+                message: "Email and password are required"
+            });
+        }
+
+        // Find user
+        const result = await db.query(
+            `SELECT *
+            FROM users
+            WHERE LOWER(email) = LOWER($1)`,
+            [email]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid email or password"
+            });
+        }
+
+        const user = result.rows[0];
+
+        // Verify password
+        const isMatch = await bcrypt.compare(
+            password,
+            user.password_hash
+        );
+
+        if (!isMatch) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid email or password"
+            });
+        }
+
+        // Generate JWT token
+        const token = jwt.sign(
+            {
+                userId: user.user_id,
+                role: user.role
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: "1d"
+            }
+        );
+
+        // Send response
+        return res.status(200).json({
+            success: true,
+            message: "Login successful",
+            token,
+            user: {
+                user_id: user.user_id,
+                name: user.name,
+                email: user.email,
+                role: user.role,
+                profile_completed: user.profile_completed
+            }
+        });
+
+    } catch (error) {
+        console.error("Login error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Login failed"
+        });
+    }
+};
+
+
+// ================= EXPORT FUNCTIONS =================
+
+module.exports = {registerUser, loginUser};
