@@ -10,7 +10,7 @@ function Login() {
         <div className="login-page">
             <div className="login-image-section">
                 <img
-                    src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    src="https://plus.unsplash.com/premium_photo-1672242676660-923c3bd446d7?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
                     alt="Healthy salad bowl"
                 />
             </div>
@@ -24,8 +24,12 @@ function Login() {
                     <p className="login-subtitle">Welcome Back!</p>
 
                     <div className="login-toggle">
-                        <span>Login</span>
-                        <Link to="/signup">Sign Up</Link>
+                        <Link to="/login" className="active">
+                            Login
+                        </Link>
+                        <Link to="/signup">
+                            Sign Up
+                        </Link>
                     </div>
 
                     <form onSubmit={(e) => e.preventDefault()}>
@@ -41,6 +45,7 @@ function Login() {
                                 type={showPassword ? "text" : "password"}
                                 placeholder=""
                             />
+
                             <button
                                 type="button"
                                 className="login-eye-button"
@@ -51,13 +56,21 @@ function Login() {
                         </div>
 
                         <div className="forgot-password">
-                            <Link to="/forgot-password">Forgot Password</Link>
+                            <Link to="/forgot-password">
+                                Forgot Password
+                            </Link>
                         </div>
 
                         <div className="login-button-container">
+
+                            <Link to="/" className="back-home">
+                                ← Back to Home
+                            </Link>
+
                             <button type="submit" className="login-button">
                                 Log In
                             </button>
+
                         </div>
                     </form>
 
