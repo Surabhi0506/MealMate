@@ -1,10 +1,11 @@
+require("dotenv").config();
 const db = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
+
 
 
 const app = express();

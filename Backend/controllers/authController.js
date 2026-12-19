@@ -1,11 +1,13 @@
-
 const db = require("../config/db");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const transporter = require("../config/email");
 
-// Register a new user
+// ==========================================
+// REGISTER USER
+// ==========================================
+
 const registerUser = async (req, res) => {
     try {
         const {
@@ -16,7 +18,6 @@ const registerUser = async (req, res) => {
             nutritionistId
         } = req.body;
 
-        // 1. Check required fields
         if (!name || !email || !password || !role) {
             return res.status(400).json({
                 success: false,
@@ -24,7 +25,6 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // 2. Validate role
         if (!["customer", "nutritionist"].includes(role)) {
             return res.status(400).json({
                 success: false,
@@ -32,10 +32,11 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // 3. Check if email already exists
+        const cleanEmail = email.trim().toLowerCase();
+
         const existingUser = await db.query(
-            "SELECT user_id FROM users WHERE email = $1",
-            [email]
+            "SELECT user_id FROM users WHERE LOWER(email) = $1",
+            [cleanEmail]
         );
 
         if (existingUser.rows.length > 0) {
@@ -45,17 +46,16 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // 4. Hash password
         const passwordHash = await bcrypt.hash(password, 10);
 
-        // 5. Register nutritionist
+        // Register nutritionist
         if (role === "nutritionist") {
             const result = await db.query(
                 `INSERT INTO users
                 (name, email, password_hash, role)
                 VALUES ($1, $2, $3, $4)
                 RETURNING user_id, name, email, role`,
-                [name, email, passwordHash, role]
+                [name, cleanEmail, passwordHash, role]
             );
 
             const user = result.rows[0];
@@ -75,7 +75,7 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // 6. Register customer
+        // Register customer
         let assignedNutritionistId = null;
 
         if (nutritionistId) {
@@ -101,7 +101,7 @@ const registerUser = async (req, res) => {
             (name, email, password_hash, role, assigned_nutritionist_id)
             VALUES ($1, $2, $3, $4, $5)
             RETURNING user_id, name, email, role`,
-            [name, email, passwordHash, role, assignedNutritionistId]
+            [name, cleanEmail, passwordHash, role, assignedNutritionistId]
         );
 
         return res.status(201).json({
@@ -111,7 +111,7 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Registration error:", error.message);
+        console.error("Registration error:", error);
 
         return res.status(500).json({
             success: false,
@@ -120,13 +120,15 @@ const registerUser = async (req, res) => {
     }
 };
 
-// ================= LOGIN USER =================
+
+// ==========================================
+// LOGIN USER
+// ==========================================
 
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        // Check required fields
         if (!email || !password) {
             return res.status(400).json({
                 success: false,
@@ -134,12 +136,13 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // Find user
+        const cleanEmail = email.trim().toLowerCase();
+
         const result = await db.query(
             `SELECT *
-            FROM users
-            WHERE LOWER(email) = LOWER($1)`,
-            [email]
+             FROM users
+             WHERE LOWER(email) = $1`,
+            [cleanEmail]
         );
 
         if (result.rows.length === 0) {
@@ -151,7 +154,6 @@ const loginUser = async (req, res) => {
 
         const user = result.rows[0];
 
-        // Verify password
         const isMatch = await bcrypt.compare(
             password,
             user.password_hash
@@ -164,7 +166,6 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // Generate JWT token
         const token = jwt.sign(
             {
                 userId: user.user_id,
@@ -176,7 +177,6 @@ const loginUser = async (req, res) => {
             }
         );
 
-        // Send response
         return res.status(200).json({
             success: true,
             message: "Login successful",
@@ -191,7 +191,7 @@ const loginUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Login error:", error.message);
+        console.error("Login error:", error);
 
         return res.status(500).json({
             success: false,
@@ -201,36 +201,61 @@ const loginUser = async (req, res) => {
 };
 
 
+// ==========================================
+// FORGOT PASSWORD
+// ==========================================
+
 const forgotPassword = async (req, res) => {
     try {
         const { email } = req.body;
 
-        if (!email) {
+        if (!email || typeof email !== "string") {
             return res.status(400).json({
-                message: "Email is required."
+                success: false,
+                message: "Email is required"
             });
         }
 
-        // Find the user
+        const cleanEmail = email.trim().toLowerCase();
+
+        console.log("Forgot password request received");
+
+        // Check email configuration
+        if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+            console.error("Email environment variables are missing");
+
+            return res.status(500).json({
+                success: false,
+                message: "Email service is not configured"
+            });
+        }
+
+        // Find registered user
         const result = await db.query(
-            "SELECT user_id FROM users WHERE LOWER(email) = LOWER($1)",
-            [email]
+            `SELECT user_id, email
+             FROM users
+             WHERE LOWER(email) = $1`,
+            [cleanEmail]
         );
 
-        // Always return the same response if the email is not registered
         const message =
             "If an account exists with this email, a password reset link has been sent.";
 
+        // Do not reveal whether an email is registered
         if (result.rows.length === 0) {
-            return res.status(200).json({ message });
+            console.log("No registered account found for this request");
+            return res.status(200).json({
+                success: true,
+                message
+            });
         }
 
-        const userId = result.rows[0].user_id;
+        const user = result.rows[0];
 
-        // Generate a secure random token
+        // Generate secure random token
         const resetToken = crypto.randomBytes(32).toString("hex");
 
-        // Store only the hashed token in the database
+        // Hash token before storing it
         const hashedToken = crypto
             .createHash("sha256")
             .update(resetToken)
@@ -239,52 +264,195 @@ const forgotPassword = async (req, res) => {
         // Token expires after 15 minutes
         const expiry = new Date(Date.now() + 15 * 60 * 1000);
 
+        // Save token in database
         await db.query(
             `UPDATE users
              SET reset_token_hash = $1,
                  reset_token_expires = $2
              WHERE user_id = $3`,
-            [hashedToken, expiry, userId]
+            [hashedToken, expiry, user.user_id]
         );
 
-        // Create the reset link
-        const resetLink =
-            `${process.env.FRONTEND_URL}/reset-password?token=${resetToken}`;
+        // Create reset link
+        const frontendUrl = process.env.FRONTEND_URL;
 
-        // Send the reset email
-        await transporter.sendMail({
-            from: process.env.EMAIL_USER,
-            to: email,
+        if (!frontendUrl) {
+            throw new Error("FRONTEND_URL is missing in .env");
+        }
+
+        const resetLink =
+            `${frontendUrl}/reset-password?token=${resetToken}`;
+
+        console.log("Registered account found");
+        console.log("Sending password reset email...");
+
+        // Send email
+        const info = await transporter.sendMail({
+            from: `"MealMate" <${process.env.EMAIL_USER}>`,
+            to: user.email,
             subject: "MealMate - Reset Your Password",
             html: `
-                <h2>Password Reset Request</h2>
-                <p>We received a request to reset your MealMate password.</p>
-                <p>Click the button below to create a new password:</p>
-                <a href="${resetLink}"
-                   style="background-color:#8b7cc8;
-                   color:white;
-                   padding:12px 20px;
-                   text-decoration:none;
-                   border-radius:6px;">
-                   Reset Password
-                </a>
-                <p>This link expires in 15 minutes.</p>
-                <p>If you did not request this, you can ignore this email.</p>
+                <div style="
+                    font-family: Arial, sans-serif;
+                    padding: 20px;
+                    color: #333;
+                ">
+                    <h2>Password Reset Request</h2>
+
+                    <p>
+                        We received a request to reset your
+                        MealMate password.
+                    </p>
+
+                    <p>
+                        Click the button below to create a new password:
+                    </p>
+
+                    <a href="${resetLink}" style="
+                        display: inline-block;
+                        background-color: #8b7cc8;
+                        color: white;
+                        padding: 12px 20px;
+                        text-decoration: none;
+                        border-radius: 6px;
+                    ">
+                        Reset Password
+                    </a>
+
+                    <p>This link expires in 15 minutes.</p>
+
+                    <p>
+                        If you did not request this, you can ignore
+                        this email.
+                    </p>
+                </div>
             `
         });
 
-        return res.status(200).json({ message });
+        console.log("Email recipient:", user.email);
+        console.log("Accepted:", info.accepted);
+        console.log("Rejected:", info.rejected);
+        console.log("SMTP response:", info.response);
+        console.log("Message ID:", info.messageId);
+
+        // Verify that SMTP accepted the recipient
+        if (!info.accepted || info.accepted.length === 0) {
+            throw new Error("SMTP did not accept the recipient");
+        }
+
+        console.log("Password reset email accepted by SMTP");
+
+        return res.status(200).json({
+            success: true,
+            message
+        });
 
     } catch (error) {
         console.error("Forgot password error:", error);
 
         return res.status(500).json({
-            message: "Unable to process your request. Please try again."
+            success: false,
+            message: "Unable to send password reset email. Please try again."
         });
     }
 };
 
 
-// ================= EXPORT FUNCTIONS =================
+// ==========================================
+// RESET PASSWORD
+// ==========================================
 
-module.exports = {registerUser, loginUser, forgotPassword};
+const resetPassword = async (req, res) => {
+    try {
+        const { token, newPassword } = req.body;
+
+        if (!token || !newPassword) {
+            return res.status(400).json({
+                success: false,
+                message: "Token and new password are required."
+            });
+        }
+
+        if (
+            typeof newPassword !== "string" ||
+            newPassword.length < 8
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 8 characters long."
+            });
+        }
+
+        // Hash received token
+        const hashedToken = crypto
+            .createHash("sha256")
+            .update(token)
+            .digest("hex");
+
+        // Find valid, unexpired token
+        const result = await db.query(
+            `SELECT user_id
+             FROM users
+             WHERE reset_token_hash = $1
+             AND reset_token_expires > NOW()`,
+            [hashedToken]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid or expired reset link."
+            });
+        }
+
+        const userId = result.rows[0].user_id;
+
+        // Hash new password
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+        // Update password and clear reset token
+        const updateResult = await db.query(
+            `UPDATE users
+             SET password_hash = $1,
+                 reset_token_hash = NULL,
+                 reset_token_expires = NULL
+             WHERE user_id = $2
+             AND reset_token_hash = $3
+             AND reset_token_expires > NOW()
+             RETURNING user_id`,
+            [hashedPassword, userId, hashedToken]
+        );
+
+        if (updateResult.rows.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid or expired reset link."
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Password reset successfully. You can now log in."
+        });
+
+    } catch (error) {
+        console.error("Reset password error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to reset password. Please try again."
+        });
+    }
+};
+
+
+// ==========================================
+// EXPORT FUNCTIONS
+// ==========================================
+
+module.exports = {
+    registerUser,
+    loginUser,
+    forgotPassword,
+    resetPassword
+};
