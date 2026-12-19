@@ -2,6 +2,7 @@ require("dotenv").config();
 const db = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const profileRoutes = require("./routes/profileRoutes");
+const nutritionistRoutes = require("./routes/nutritionistRoutes");
 
 const express = require("express");
 const cors = require("cors");
@@ -15,6 +16,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
+app.use("/api/nutritionist", nutritionistRoutes);
 
 // Home route
 app.get("/", (req, res) => {
