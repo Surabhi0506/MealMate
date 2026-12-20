@@ -1,10 +1,35 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Signup.css";
 
 function Signup() {
     const [showPassword, setShowPassword] = useState(false);
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    const navigate = useNavigate();
+
+    const handleSignup = (e) => {
+        e.preventDefault();
+
+        const userData = {
+            name,
+            email,
+            password
+        };
+
+        sessionStorage.setItem(
+            "mealMateUser",
+            JSON.stringify(userData)
+        );
+
+        // New account starts profile creation
+        sessionStorage.removeItem("profileCompleted");
+
+        navigate("/profile/personal-info");
+    };
 
     return (
         <div className="signup-page">
@@ -34,13 +59,25 @@ function Signup() {
                         <Link to="/signup" className="active">Sign Up</Link>
                     </div>
 
-                    <form className="signup-form">
+                    <form className="signup-form" onSubmit={handleSignup}>
 
                         <label htmlFor="name">Your Name</label>
-                        <input type="text" id="name" />
+                        <input
+                            type="text"
+                            id="name"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            required
+                        />
 
                         <label htmlFor="email">Email Address</label>
-                        <input type="email" id="email" />
+                        <input
+                            type="email"
+                            id="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
 
                         <label htmlFor="password">Password</label>
 
@@ -48,6 +85,10 @@ function Signup() {
                             <input
                                 type={showPassword ? "text" : "password"}
                                 id="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                                minLength="6"
                             />
 
                             <button
