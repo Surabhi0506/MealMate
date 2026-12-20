@@ -1,10 +1,43 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
 
 function Login() {
     const [showPassword, setShowPassword] = useState(false);
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    const navigate = useNavigate();
+
+    const handleLogin = (e) => {
+        e.preventDefault();
+
+        const savedUser = sessionStorage.getItem("mealMateUser");
+
+        if (!savedUser) {
+            alert("Account not found. Please create an account first.");
+            return;
+        }
+
+        const userData = JSON.parse(savedUser);
+
+        if (
+            userData.email !== email ||
+            userData.password !== password
+        ) {
+            alert("Invalid email or password.");
+            return;
+        }
+
+        const profileCompleted = sessionStorage.getItem("profileCompleted");
+
+        if (profileCompleted === "true") {
+            navigate("/");
+        } else {
+            navigate("/profile/personal-info");
+        }
+    };
 
     return (
         <div className="login-page">
@@ -32,18 +65,24 @@ function Login() {
                         </Link>
                     </div>
 
-                    <form onSubmit={(e) => e.preventDefault()}>
-                        <label>Email Address</label>
+                    <form onSubmit={handleLogin}>
+                        <label htmlFor="email">Email Address</label>
                         <input
                             type="email"
-                            placeholder=""
+                            id="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
                         />
 
-                        <label>Password</label>
+                        <label htmlFor="password">Password</label>
                         <div className="login-password-wrapper">
                             <input
                                 type={showPassword ? "text" : "password"}
-                                placeholder=""
+                                id="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
                             />
 
                             <button
