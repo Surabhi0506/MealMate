@@ -1,0 +1,620 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.dietary-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #fdfdfb;
+    font-family: Arial, sans-serif;
+    color: #171717;
+    overflow: hidden;
+}
+
+/* NAVBAR */
+
+.dietary-navbar {
+    height: 78px;
+    width: 100%;
+    padding: 0 4.6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fdfdfb;
+    border-bottom: 1px solid #e8e8e5;
+    position: relative;
+    z-index: 5;
+}
+
+.dietary-logo {
+    font-size: 29px;
+    font-weight: 700;
+    color: #075c2b;
+    text-decoration: none;
+    letter-spacing: -0.7px;
+}
+
+.dietary-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+    margin-left: auto;
+    margin-right: 55px;
+}
+
+.dietary-nav-links a {
+    color: #171717;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dietary-nav-links a:hover {
+    color: #075c2b;
+}
+
+.dietary-home-button {
+    border: 1px solid #315e45;
+    border-radius: 11px;
+    padding: 9px 14px;
+    color: #164d2e;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* MAIN LAYOUT */
+
+.dietary-main {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: calc(100vh - 78px);
+    position: relative;
+}
+
+/* LEFT IMAGE */
+
+.dietary-image-section {
+    width: 20%;
+    height: auto;
+    min-height: calc(100vh - 78px);
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    align-self: stretch;
+    border-radius: 0;
+    z-index: 1;
+}
+
+.dietary-image-section img {
+    width: 100%;
+    height: 100%;
+    min-height: calc(100vh - 78px);
+    display: block;
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* RIGHT FORM SECTION */
+
+.dietary-form-section {
+    width: 80%;
+    min-width: 0;
+    min-height: calc(100vh - 78px);
+    display: flex;
+    justify-content: center;
+    padding: 23px 5.5% 35px;
+    position: relative;
+    z-index: 2;
+}
+
+.dietary-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* PROGRESS TRACKER */
+
+.dietary-progress {
+    width: 100%;
+    max-width: 610px;
+    height: 79px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+.dietary-progress-line {
+    position: absolute;
+    top: 16px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: #d0d0ca;
+    z-index: -1;
+}
+
+.dietary-progress-step {
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    color: #333;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.dietary-progress-circle {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #d5d5d0;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #222;
+}
+
+.dietary-progress-step.completed .dietary-progress-circle,
+.dietary-progress-step.active .dietary-progress-circle {
+    background: #086333;
+    color: #fff;
+    border-color: #086333;
+}
+
+.dietary-progress-step.completed span {
+    color: #315b43;
+}
+
+.dietary-progress-step.active span {
+    color: #075c2b;
+    font-weight: 700;
+}
+
+/* HEADING */
+
+.dietary-heading {
+    margin-bottom: 14px;
+}
+
+.dietary-heading h1 {
+    margin: 0 0 5px;
+    font-size: 37px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    color: #123c28;
+}
+
+.dietary-heading p {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.5;
+    color: #414141;
+}
+
+/* FORM SECTIONS */
+
+.dietary-section {
+    width: 100%;
+    margin-bottom: 26px;
+}
+
+.dietary-section-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #171717;
+}
+
+.dietary-section-label span {
+    color: #a33d3d;
+}
+
+/* DIETARY TYPE CARDS */
+
+.dietary-type-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.dietary-type-card {
+    height: 112px;
+    border: 1px solid #deded9;
+    border-radius: 11px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1.25;
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.dietary-type-card input {
+    display: none;
+}
+
+.dietary-type-card:hover {
+    border-color: #7eaa88;
+}
+
+.dietary-type-card.selected {
+    background: #e9f2e6;
+    border: 1px solid #548765;
+}
+
+.type-icon {
+    width: 32px;
+    height: 32px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.vegetarian-icon {
+    color: #075c35;
+}
+
+.vegan-icon {
+    color: #78a54b;
+}
+
+.egg-icon {
+    color: #d5ae3f;
+}
+
+.egg-icon path:nth-child(2) {
+    fill: #f6e7a9;
+}
+
+.nonveg-icon {
+    color: #bd9446;
+}
+
+/* CUISINE OPTIONS */
+
+.cuisine-section {
+    margin-bottom: 29px;
+}
+
+.cuisine-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 14px;
+}
+
+.cuisine-chip {
+    min-height: 47px;
+    padding: 8px 12px;
+    border: 1px solid #deded9;
+    border-radius: 10px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #242424;
+    font-family: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.cuisine-chip:hover {
+    border-color: #8eaf93;
+}
+
+.cuisine-chip.selected {
+    background: #f0f6ec;
+    border-color: #c1d4bd;
+}
+
+.cuisine-checkbox {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border: 1px solid #a9aaa5;
+    border-radius: 4px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.cuisine-chip.selected .cuisine-checkbox {
+    background: #086333;
+    border-color: #086333;
+}
+
+/* MEALS DROPDOWN */
+
+.meals-section {
+    margin-bottom: 34px;
+}
+
+.meal-select-wrapper {
+    width: 100%;
+    height: 48px;
+    border: 1px solid #d2d2cd;
+    border-radius: 10px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 17px;
+    gap: 19px;
+}
+
+.meal-icon {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+    fill: none;
+    stroke: #246744;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.meal-select-wrapper select {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #242424;
+    font-family: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    appearance: auto;
+}
+
+/* BOTTOM BUTTONS */
+
+.dietary-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    z-index: 3;
+}
+
+.dietary-back-button {
+    min-width: 122px;
+    height: 51px;
+    padding: 0 20px;
+    border: 1px solid #deded9;
+    border-radius: 11px;
+    background: #f5f5f2;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-family: inherit;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.dietary-back-button span {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.dietary-next-button {
+    min-width: 293px;
+    height: 52px;
+    padding: 0 23px;
+    border: none;
+    border-radius: 11px;
+    background: #086333;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.dietary-next-button:hover {
+    background: #064d28;
+}
+
+.dietary-next-button span {
+    font-size: 25px;
+    font-weight: 400;
+}
+
+/* BOTTOM RIGHT GREEN DECORATION */
+
+.dietary-decoration {
+    width: 150px;
+    height: 115px;
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.dietary-decoration-light {
+    position: absolute;
+    width: 180px;
+    height: 75px;
+    right: -45px;
+    bottom: -30px;
+    background: #dcebd4;
+    border-radius: 100% 0 0 0;
+    transform: rotate(-12deg);
+}
+
+.dietary-decoration-dark {
+    position: absolute;
+    width: 170px;
+    height: 52px;
+    right: -55px;
+    bottom: -35px;
+    background: #c5dfb9;
+    border-radius: 100% 0 0 0;
+    transform: rotate(-24deg);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .dietary-form-section {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .dietary-nav-links {
+        gap: 25px;
+        margin-right: 30px;
+    }
+
+    .dietary-heading h1 {
+        font-size: 33px;
+    }
+
+    .cuisine-options {
+        gap: 10px;
+    }
+
+    .cuisine-chip {
+        padding: 8px;
+        font-size: 14px;
+        gap: 7px;
+    }
+}
+
+@media (max-width: 760px) {
+    .dietary-navbar {
+        height: 70px;
+        padding: 0 20px;
+    }
+
+    .dietary-logo {
+        font-size: 24px;
+    }
+
+    .dietary-nav-links {
+        display: none;
+    }
+
+    .dietary-main {
+        display: block;
+        min-height: calc(100vh - 70px);
+    }
+
+    .dietary-image-section {
+        display: none;
+    }
+
+    .dietary-form-section {
+        width: 100%;
+        padding: 25px 22px 45px;
+    }
+
+    .dietary-progress {
+        margin-bottom: 28px;
+    }
+
+    .dietary-progress-step {
+        font-size: 11px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .dietary-progress-circle {
+        width: 29px;
+        height: 29px;
+    }
+
+    .dietary-heading h1 {
+        font-size: 29px;
+    }
+
+    .dietary-heading p {
+        font-size: 16px;
+    }
+
+    .dietary-type-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cuisine-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dietary-navigation {
+        flex-wrap: wrap;
+    }
+
+    .dietary-next-button {
+        min-width: 0;
+        flex: 1;
+        gap: 10px;
+    }
+
+    .dietary-decoration {
+        display: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .dietary-form-section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .dietary-section-label {
+        font-size: 16px;
+    }
+
+    .cuisine-chip {
+        font-size: 13px;
+    }
+
+    .meal-select-wrapper select {
+        font-size: 14px;
+    }
+
+    .dietary-back-button {
+        min-width: 95px;
+        padding: 0 12px;
+    }
+
+    .dietary-next-button {
+        font-size: 14px;
+        padding: 0 12px;
+    }
+}

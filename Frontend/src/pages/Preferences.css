@@ -1,0 +1,478 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.preferences-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #fff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+
+.preferences-navbar {
+    width: 100%;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3.2% 0 4.2%;
+    border-bottom: 1px solid #e5e5e5;
+    background: #fff;
+}
+
+.preferences-logo {
+    color: #07552d;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.preferences-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 58px;
+    margin-left: auto;
+    margin-right: 125px;
+}
+
+.preferences-nav-links a {
+    color: #111;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.preferences-home-button {
+    background: #fff;
+    border: 1px solid #07552d;
+    color: #07552d;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Main Layout */
+
+.preferences-main {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 76px);
+    position: relative;
+}
+
+/* Left Image */
+
+.preferences-image-section {
+    width: 14%;
+    min-height: calc(100vh - 76px);
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.preferences-image-section img {
+    width: 100%;
+    height: 100%;
+    min-height: calc(100vh - 76px);
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Right Form */
+
+.preferences-form-section {
+    width: 86%;
+    min-width: 0;
+    min-height: calc(100vh - 76px);
+    display: flex;
+    justify-content: center;
+    position: relative;
+    padding: 22px 3% 35px 5.2%;
+    overflow: hidden;
+}
+
+.preferences-container {
+    width: 100%;
+    max-width: 1000px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Progress Tracker */
+
+.preferences-progress {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    margin-bottom: 34px;
+}
+
+.preferences-progress-line {
+    position: absolute;
+    top: 15px;
+    left: 7%;
+    right: 7%;
+    height: 1px;
+    background: #b7c6bb;
+    z-index: 0;
+}
+
+.preferences-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    min-width: 75px;
+    position: relative;
+    z-index: 1;
+    color: #333;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.step-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #d5d5d5;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.preferences-step.completed .step-circle,
+.preferences-step.active .step-circle {
+    background: #08602f;
+    border-color: #08602f;
+    color: #fff;
+}
+
+.preferences-step.completed {
+    color: #194d32;
+}
+
+.preferences-step.active {
+    color: #164b2d;
+    font-weight: 700;
+}
+
+.preferences-step.active .step-circle {
+    width: 36px;
+    height: 36px;
+    margin-top: -3px;
+    font-size: 16px;
+}
+
+/* Heading */
+
+.preferences-heading {
+    margin-bottom: 31px;
+}
+
+.preferences-heading h1 {
+    color: #073d25;
+    font-size: 39px;
+    line-height: 1.15;
+    margin: 0 0 3px;
+    font-weight: 700;
+}
+
+.preferences-heading p {
+    color: #444;
+    font-size: 20px;
+    line-height: 1.35;
+    margin: 0;
+}
+
+/* Preference Grid */
+
+.preferences-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 29px;
+    row-gap: 47px;
+}
+
+.preference-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.preference-field label {
+    display: block;
+    color: #171717;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.required-star {
+    color: #a52a2a;
+}
+
+/* Input Box */
+
+.preference-input-box {
+    width: 100%;
+    min-height: 106px;
+    border: 1px solid #d8d8d8;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.preference-chips {
+    min-height: 59px;
+    padding: 10px 11px;
+    display: flex;
+    align-items: center;
+    align-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.preference-chips input {
+    display: none;
+}
+
+.preference-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #d0e8ca;
+    color: #183c27;
+    border-radius: 22px;
+    padding: 8px 11px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.preference-chip button {
+    border: none;
+    background: transparent;
+    color: #183c27;
+    font-size: 20px;
+    line-height: 14px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.preference-input-bottom {
+    height: 45px;
+    border-top: 1px solid #d8d8d8;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+}
+
+.preference-input-bottom input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.preference-input-bottom input::placeholder {
+    color: #858585;
+    opacity: 1;
+}
+
+/* Navigation Buttons */
+
+.preferences-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 99px;
+    position: relative;
+    z-index: 2;
+}
+
+.preferences-back-button {
+    height: 49px;
+    min-width: 116px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    background: #f6f6f3;
+    border: 1px solid #e0e0dc;
+    border-radius: 10px;
+    color: #333;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.preferences-back-button span {
+    font-size: 23px;
+}
+
+.preferences-next-button {
+    height: 50px;
+    width: 308px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: #075b2e;
+    border: none;
+    border-radius: 11px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.preferences-next-button:hover {
+    background: #064923;
+}
+
+.preferences-next-button span {
+    font-size: 23px;
+    font-weight: 400;
+}
+
+/* Bottom Green Decoration */
+
+.preferences-decoration {
+    position: absolute;
+    width: 190px;
+    height: 105px;
+    right: -45px;
+    bottom: -48px;
+    background: #d8eacb;
+    border-radius: 100% 0 0 0;
+    transform: rotate(-8deg);
+    z-index: 1;
+}
+
+.preferences-decoration::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 70px;
+    right: 20px;
+    bottom: 5px;
+    background: #c5dfb5;
+    border-radius: 100% 0 0 0;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .preferences-nav-links {
+        gap: 25px;
+        margin-right: 35px;
+    }
+
+    .preferences-form-section {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .preferences-heading h1 {
+        font-size: 32px;
+    }
+
+    .preferences-heading p {
+        font-size: 17px;
+    }
+
+    .preferences-grid {
+        column-gap: 18px;
+    }
+
+    .preferences-navigation {
+        margin-top: 65px;
+    }
+}
+
+@media (max-width: 650px) {
+    .preferences-navbar {
+        height: 68px;
+        padding: 0 18px;
+    }
+
+    .preferences-logo {
+        font-size: 23px;
+    }
+
+    .preferences-nav-links {
+        display: none;
+    }
+
+    .preferences-main {
+        min-height: calc(100vh - 68px);
+    }
+
+    .preferences-image-section {
+        display: none;
+    }
+
+    .preferences-form-section {
+        width: 100%;
+        padding: 22px 18px 35px;
+    }
+
+    .preferences-progress {
+        margin-bottom: 30px;
+    }
+
+    .preferences-step {
+        min-width: 0;
+        font-size: 10px;
+    }
+
+    .step-circle {
+        width: 27px;
+        height: 27px;
+    }
+
+    .preferences-heading h1 {
+        font-size: 29px;
+    }
+
+    .preferences-heading p {
+        font-size: 15px;
+    }
+
+    .preferences-desktop-break {
+        display: none;
+    }
+
+    .preferences-grid {
+        grid-template-columns: 1fr;
+        row-gap: 25px;
+    }
+
+    .preferences-navigation {
+        margin-top: 45px;
+        gap: 12px;
+    }
+
+    .preferences-next-button {
+        width: auto;
+        flex: 1;
+        font-size: 13px;
+    }
+
+    .preferences-back-button {
+        min-width: 95px;
+        font-size: 15px;
+    }
+}
