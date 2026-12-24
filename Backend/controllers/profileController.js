@@ -2,6 +2,7 @@
 const db = require("../config/db");
 
 // Create or update customer profile
+
 const updateProfile = async (req, res) => {
     try {
         const {
@@ -15,10 +16,23 @@ const updateProfile = async (req, res) => {
             allergies,
             likes,
             dislikes,
-            preferred_cuisines
+            preferred_cuisines,
+            target_weight,
+            goal_timeframe,
+            goal_reason,
+            meals_per_day,
+            avoided_ingredients
         } = req.body;
 
-        // Check required profile fields
+        // Convert arrays into comma-separated strings
+        const toText = (value) => {
+            if (Array.isArray(value)) {
+                return value.join(", ");
+            }
+            return value || "";
+        };
+
+        // Validate required fields
         if (
             !age ||
             !gender ||
@@ -26,7 +40,10 @@ const updateProfile = async (req, res) => {
             !weight ||
             !activity_level ||
             !goal ||
-            !diet_type
+            !diet_type ||
+            !target_weight ||
+            !goal_reason ||
+            !meals_per_day
         ) {
             return res.status(400).json({
                 success: false,
@@ -34,7 +51,6 @@ const updateProfile = async (req, res) => {
             });
         }
 
-        // Update customer profile
         const result = await db.query(
             `UPDATE users
              SET age = $1,
@@ -48,13 +64,15 @@ const updateProfile = async (req, res) => {
                  likes = $9,
                  dislikes = $10,
                  preferred_cuisines = $11,
+                 target_weight = $12,
+                 goal_timeframe = $13,
+                 goal_reason = $14,
+                 meals_per_day = $15,
+                 avoided_ingredients = $16,
                  profile_completed = TRUE
-             WHERE user_id = $12
+             WHERE user_id = $17
              AND role = 'customer'
-             RETURNING user_id, name, email, age, gender,
-                       height, weight, activity_level, goal,
-                       diet_type, allergies, likes, dislikes,
-                       preferred_cuisines, profile_completed`,
+             RETURNING *`,
             [
                 age,
                 gender,
@@ -63,10 +81,15 @@ const updateProfile = async (req, res) => {
                 activity_level,
                 goal,
                 diet_type,
-                allergies || "",
-                likes || "",
-                dislikes || "",
-                preferred_cuisines || "",
+                toText(allergies),
+                toText(likes),
+                toText(dislikes),
+                toText(preferred_cuisines),
+                target_weight,
+                goal_timeframe || "",
+                goal_reason,
+                meals_per_day,
+                toText(avoided_ingredients),
                 req.user.userId
             ]
         );
@@ -78,7 +101,7 @@ const updateProfile = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             message: "Profile completed successfully",
             profile: result.rows[0]
@@ -87,12 +110,13 @@ const updateProfile = async (req, res) => {
     } catch (error) {
         console.error("Profile update error:", error.message);
 
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             message: "Profile update failed"
         });
     }
 };
+
 
 // Get customer profile
 const getProfile = async (req, res) => {

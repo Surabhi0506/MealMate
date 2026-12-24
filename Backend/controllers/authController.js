@@ -8,6 +8,7 @@ const transporter = require("../config/email");
 // REGISTER USER
 // ==========================================
 
+
 const registerUser = async (req, res) => {
     try {
         const {
@@ -67,9 +68,19 @@ const registerUser = async (req, res) => {
                 [user.user_id]
             );
 
+            const token = jwt.sign(
+                {
+                    userId: user.user_id,
+                    role: user.role
+                },
+                process.env.JWT_SECRET,
+                { expiresIn: "1d" }
+            );
+
             return res.status(201).json({
                 success: true,
                 message: "Nutritionist registered successfully",
+                token,
                 user,
                 nutritionistId: profileResult.rows[0].nutritionist_id
             });
@@ -100,14 +111,26 @@ const registerUser = async (req, res) => {
             `INSERT INTO users
             (name, email, password_hash, role, assigned_nutritionist_id)
             VALUES ($1, $2, $3, $4, $5)
-            RETURNING user_id, name, email, role`,
+            RETURNING user_id, name, email, role, profile_completed`,
             [name, cleanEmail, passwordHash, role, assignedNutritionistId]
+        );
+
+        const user = result.rows[0];
+
+        const token = jwt.sign(
+            {
+                userId: user.user_id,
+                role: user.role
+            },
+            process.env.JWT_SECRET,
+            { expiresIn: "1d" }
         );
 
         return res.status(201).json({
             success: true,
             message: "Customer registered successfully",
-            user: result.rows[0]
+            token,
+            user
         });
 
     } catch (error) {
@@ -119,7 +142,6 @@ const registerUser = async (req, res) => {
         });
     }
 };
-
 
 // ==========================================
 // LOGIN USER

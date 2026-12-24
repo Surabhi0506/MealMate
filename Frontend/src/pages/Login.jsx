@@ -7,35 +7,70 @@ function Login() {
     const [showPassword, setShowPassword] = useState(false);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
     const navigate = useNavigate();
 
-    const handleLogin = (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
 
-        const savedUser = sessionStorage.getItem("mealMateUser");
+        setError("");
+        setLoading(true);
 
-        if (!savedUser) {
-            alert("Account not found. Please create an account first.");
-            return;
-        }
+        try {
+            const response = await fetch(
+                "http://localhost:5000/api/auth/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email.trim(),
+                        password
+                    })
+                }
+            );
 
-        const userData = JSON.parse(savedUser);
+            const data = await response.json();
 
-        if (
-            userData.email !== email ||
-            userData.password !== password
-        ) {
-            alert("Invalid email or password.");
-            return;
-        }
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Invalid email or password"
+                );
+            }
 
-        const profileCompleted = sessionStorage.getItem("profileCompleted");
+            // Store authentication details
+            sessionStorage.setItem("token", data.token);
 
-        if (profileCompleted === "true") {
-            navigate("/");
-        } else {
-            navigate("/profile/personal-info");
+            sessionStorage.setItem(
+                "mealMateUser",
+                JSON.stringify(data.user)
+            );
+
+            // Remove old profile completion data
+            sessionStorage.removeItem("profileCompleted");
+
+            if (data.user.role === "nutritionist") {
+                navigate("/nutritionist/dashboard");
+            } else if (data.user.role === "customer") {
+
+                if (data.user.profile_completed) {
+                    sessionStorage.setItem("profileCompleted", "true");
+                    navigate("/");
+                } else {
+                    navigate("/profile/personal-info");
+                }
+
+            } else {
+                throw new Error("Invalid user role");
+            }
+
+        } catch (error) {
+            setError(error.message || "Something went wrong");
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -76,6 +111,7 @@ function Login() {
                         />
 
                         <label htmlFor="password">Password</label>
+
                         <div className="login-password-wrapper">
                             <input
                                 type={showPassword ? "text" : "password"}
@@ -94,6 +130,10 @@ function Login() {
                             </button>
                         </div>
 
+                        {error && (
+                            <p className="login-error">{error}</p>
+                        )}
+
                         <div className="forgot-password">
                             <Link to="/forgot-password">
                                 Forgot Password
@@ -106,8 +146,12 @@ function Login() {
                                 ← Back to Home
                             </Link>
 
-                            <button type="submit" className="login-button">
-                                Log In
+                            <button
+                                type="submit"
+                                className="login-button"
+                                disabled={loading}
+                            >
+                                {loading ? "Logging In..." : "Log In"}
                             </button>
 
                         </div>
