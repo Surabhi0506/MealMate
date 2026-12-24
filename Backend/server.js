@@ -4,6 +4,7 @@ const authRoutes = require("./routes/authRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 const nutritionistRoutes = require("./routes/nutritionistRoutes");
 const recipeRoutes = require("./routes/recipeRoutes");
+const ingredientRoutes = require("./routes/ingredientRoutes");
 
 const express = require("express");
 const cors = require("cors");
@@ -19,6 +20,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/nutritionist", nutritionistRoutes);
 app.use("/api/recipes", recipeRoutes);
+app.use("/api/ingredients", ingredientRoutes);
 
 // Home route
 app.get("/", (req, res) => {
