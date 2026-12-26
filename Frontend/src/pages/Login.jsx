@@ -58,7 +58,7 @@ function Login() {
 
                 if (data.user.profile_completed) {
                     sessionStorage.setItem("profileCompleted", "true");
-                    navigate("/");
+                    navigate("/customer/dashboard");
                 } else {
                     navigate("/profile/personal-info");
                 }

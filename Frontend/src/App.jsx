@@ -16,6 +16,14 @@ import Dietary from "./pages/Dietary";
 import Preferences from "./pages/Preferences";
 import Review from "./pages/Review";
 
+// Customer Pages
+import CustomerDashboard from "./pages/CustomerDashboard";
+import WeeklyMealPlan from "./pages/WeeklyMealPlan";
+import RecipeDetails from "./pages/RecipeDetails";
+import SwitchMeal from "./pages/SwitchMeal";
+import MyNutritionist from "./pages/MyNutritionist";
+import MyProfile from "./pages/MyProfile";
+
 // Shared Pages
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
@@ -69,6 +77,64 @@ function App() {
                     element={
                         <ProtectedRoute allowedRoles={["customer"]}>
                             <Review />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* Customer Routes */}
+                <Route
+                    path="/customer/dashboard"
+                    element={
+                        <ProtectedRoute allowedRoles={["customer"]} requireCompletedProfile>
+                            <CustomerDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/customer/meal-plan"
+                    element={
+                        <ProtectedRoute allowedRoles={["customer"]} requireCompletedProfile>
+                            <WeeklyMealPlan />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/customer/recipes/:recipeId"
+                    element={
+                        <ProtectedRoute allowedRoles={["customer"]} requireCompletedProfile>
+                            <RecipeDetails />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/customer/switch-meal"
+                    element={
+                        <ProtectedRoute allowedRoles={["customer"]} requireCompletedProfile>
+                            <SwitchMeal />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/customer/switch-meal/:mealItemId"
+                    element={
+                        <ProtectedRoute allowedRoles={["customer"]} requireCompletedProfile>
+                            <SwitchMeal />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/customer/nutritionist"
+                    element={
+                        <ProtectedRoute allowedRoles={["customer"]} requireCompletedProfile>
+                            <MyNutritionist />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/customer/profile"
+                    element={
+                        <ProtectedRoute allowedRoles={["customer"]} requireCompletedProfile>
+                            <MyProfile />
                         </ProtectedRoute>
                     }
                 />
