@@ -1,0 +1,51 @@
+.mi-selector-card {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.mi-selector-card .mm-form-group {
+    flex: 1;
+    min-width: 240px;
+}
+
+.mi-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.mi-draft-row {
+    display: grid;
+    grid-template-columns: 1.6fr 0.9fr 0.9fr auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.mi-inline-edit {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.mi-inline-edit .mm-input {
+    padding: 7px 10px;
+    font-size: 0.85rem;
+    max-width: 95px;
+}
+
+@media (max-width: 1020px) {
+    .mi-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .mi-draft-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
