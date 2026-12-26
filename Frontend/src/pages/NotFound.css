@@ -1,0 +1,66 @@
+.nf-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background: radial-gradient(circle at top right, #e1efe0 0%, #f5f8f1 48%, #ffffff 100%);
+}
+
+.nf-card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--mm-surface);
+    border: 1px solid var(--mm-border);
+    border-radius: var(--mm-radius-lg);
+    padding: 48px 36px;
+    text-align: center;
+    box-shadow: var(--mm-shadow-md);
+}
+
+.nf-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: var(--mm-radius-pill);
+    background: var(--mm-primary-tint);
+    color: var(--mm-primary-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.nf-code {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 0 0 12px;
+    background: linear-gradient(135deg, #164c37 0%, #247b4d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.04em;
+}
+
+.nf-card h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--mm-text);
+    margin: 0 0 10px;
+}
+
+.nf-card p {
+    font-size: 0.95rem;
+    color: var(--mm-text-secondary);
+    line-height: 1.6;
+    margin: 0 0 28px;
+}
+
+.nf-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}

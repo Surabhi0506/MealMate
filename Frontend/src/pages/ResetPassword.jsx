@@ -1,6 +1,7 @@
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { apiRequest } from "../utils/api";
 import "./ResetPassword.css";
 
 function ResetPassword() {
@@ -9,11 +10,22 @@ function ResetPassword() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
+    const [loading, setLoading] = useState(false);
 
+    const [searchParams] = useSearchParams();
+    const token = searchParams.get("token");
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setError("");
+        setSuccess("");
+
+        if (!token) {
+            setError("Missing or invalid password reset token. Please request a new reset link.");
+            return;
+        }
 
         if (password.length < 8) {
             setError("Password must be at least 8 characters long.");
@@ -25,11 +37,20 @@ function ResetPassword() {
             return;
         }
 
-        setError("");
-
-        // Backend password reset API will be connected here.
-        alert("Password validation successful!");
-        navigate("/login");
+        try {
+            setLoading(true);
+            const data = await apiRequest("/api/auth/reset-password", {
+                method: "POST",
+                auth: false,
+                body: { token, newPassword: password }
+            });
+            setSuccess(data.message || "Password reset successfully! Redirecting to login...");
+            setTimeout(() => navigate("/login"), 1500);
+        } catch (err) {
+            setError(err.message || "Unable to reset password. Please try again.");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -185,11 +206,18 @@ function ResetPassword() {
                                 <p className="reset-error">{error}</p>
                             )}
 
+                            {success && (
+                                <p style={{ color: "#24785d", fontSize: "0.9rem", marginBottom: "12px" }}>
+                                    {success}
+                                </p>
+                            )}
+
                             <button
                                 type="submit"
                                 className="reset-submit-button"
+                                disabled={loading}
                             >
-                                Reset Password
+                                {loading ? "Resetting..." : "Reset Password"}
                             </button>
 
                         </form>
