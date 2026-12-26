@@ -24,6 +24,12 @@ import SwitchMeal from "./pages/SwitchMeal";
 import MyNutritionist from "./pages/MyNutritionist";
 import MyProfile from "./pages/MyProfile";
 
+// Nutritionist Pages
+import NutritionistDashboard from "./pages/NutritionistDashboard";
+import MyCustomers from "./pages/MyCustomers";
+import CustomerDetails from "./pages/CustomerDetails";
+import NutritionistProfile from "./pages/NutritionistProfile";
+
 // Shared Pages
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
@@ -135,6 +141,40 @@ function App() {
                     element={
                         <ProtectedRoute allowedRoles={["customer"]} requireCompletedProfile>
                             <MyProfile />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* Nutritionist Routes */}
+                <Route
+                    path="/nutritionist/dashboard"
+                    element={
+                        <ProtectedRoute allowedRoles={["nutritionist"]}>
+                            <NutritionistDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/nutritionist/customers"
+                    element={
+                        <ProtectedRoute allowedRoles={["nutritionist"]}>
+                            <MyCustomers />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/nutritionist/customers/:customerId"
+                    element={
+                        <ProtectedRoute allowedRoles={["nutritionist"]}>
+                            <CustomerDetails />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/nutritionist/profile"
+                    element={
+                        <ProtectedRoute allowedRoles={["nutritionist"]}>
+                            <NutritionistProfile />
                         </ProtectedRoute>
                     }
                 />
