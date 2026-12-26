@@ -19,6 +19,14 @@ CREATE TABLE users (
     likes TEXT,
     dislikes TEXT,
     preferred_cuisines TEXT,
+    target_weight DECIMAL(5,2),
+    goal_timeframe VARCHAR(50),
+    goal_reason TEXT,
+    meals_per_day VARCHAR(30),
+    avoided_ingredients TEXT,
+    profile_completed BOOLEAN DEFAULT FALSE,
+    reset_token_hash TEXT,
+    reset_token_expires TIMESTAMP,
 
     assigned_nutritionist_id INT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
