@@ -1,52 +1,32 @@
-
 const express = require("express");
 const router = express.Router();
 
-const { verifyToken } = require("../middleware/authMiddleware");
-const { addRecipe, getRecipes, updateRecipe, deleteRecipe } = require("../controllers/recipeController");
+const { verifyToken, verifyNutritionist } = require("../middleware/authMiddleware");
+const {
+    addRecipe,
+    getRecipes,
+    getAlternativeRecipes,
+    getRecipeById,
+    updateRecipe,
+    deleteRecipe
+} = require("../controllers/recipeController");
 
-// Add a new recipe (nutritionists only)
-router.post("/", verifyToken, (req, res, next) => {
-    if (req.user.role !== "nutritionist") {
-        return res.status(403).json({
-            message: "Access denied. Nutritionists only."
-        });
-    }
+// Customer & nutritionist: browse alternative recipes (must be before /:recipeId)
+router.get("/alternatives", verifyToken, getAlternativeRecipes);
 
-    next();
-}, addRecipe);
+// Nutritionist: add a new recipe
+router.post("/", verifyToken, verifyNutritionist, addRecipe);
 
-// Get all recipes created by the nutritionist
-router.get("/", verifyToken, (req, res, next) => {
-    if (req.user.role !== "nutritionist") {
-        return res.status(403).json({
-            message: "Access denied. Nutritionists only."
-        });
-    }
+// Nutritionist: get all recipes created by the nutritionist
+router.get("/", verifyToken, verifyNutritionist, getRecipes);
 
-    next();
-}, getRecipes);
+// Customer (assigned/in-plan) & nutritionist (owner): view single recipe + ingredients
+router.get("/:recipeId", verifyToken, getRecipeById);
 
-// Update an existing recipe
-router.put("/:recipeId", verifyToken, (req, res, next) => {
-    if (req.user.role !== "nutritionist") {
-        return res.status(403).json({
-            message: "Access denied. Nutritionists only."
-        });
-    }
+// Nutritionist: update an existing recipe
+router.put("/:recipeId", verifyToken, verifyNutritionist, updateRecipe);
 
-    next();
-}, updateRecipe);
-
-// Delete a recipe
-router.delete("/:recipeId", verifyToken, (req, res, next) => {
-    if (req.user.role !== "nutritionist") {
-        return res.status(403).json({
-            message: "Access denied. Nutritionists only."
-        });
-    }
-
-    next();
-}, deleteRecipe);
+// Nutritionist: delete a recipe
+router.delete("/:recipeId", verifyToken, verifyNutritionist, deleteRecipe);
 
 module.exports = router;

@@ -83,6 +83,7 @@ CREATE TABLE recipes (
     cuisine VARCHAR(100),
     cooking_time INT,
     difficulty VARCHAR(30),
+    image_url TEXT,
 
     created_by INT NOT NULL,
 
