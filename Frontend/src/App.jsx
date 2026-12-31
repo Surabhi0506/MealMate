@@ -28,6 +28,9 @@ import MyProfile from "./pages/MyProfile";
 import NutritionistDashboard from "./pages/NutritionistDashboard";
 import MyCustomers from "./pages/MyCustomers";
 import CustomerDetails from "./pages/CustomerDetails";
+import ManageRecipes from "./pages/ManageRecipes";
+import ManageIngredients from "./pages/ManageIngredients";
+import CreateMealPlan from "./pages/CreateMealPlan";
 import NutritionistProfile from "./pages/NutritionistProfile";
 
 // Shared Pages
@@ -167,6 +170,46 @@ function App() {
                     element={
                         <ProtectedRoute allowedRoles={["nutritionist"]}>
                             <CustomerDetails />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/nutritionist/recipes"
+                    element={
+                        <ProtectedRoute allowedRoles={["nutritionist"]}>
+                            <ManageRecipes />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/nutritionist/ingredients"
+                    element={
+                        <ProtectedRoute allowedRoles={["nutritionist"]}>
+                            <ManageIngredients />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/nutritionist/recipes/:recipeId/ingredients"
+                    element={
+                        <ProtectedRoute allowedRoles={["nutritionist"]}>
+                            <ManageIngredients />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/nutritionist/meal-plans/create"
+                    element={
+                        <ProtectedRoute allowedRoles={["nutritionist"]}>
+                            <CreateMealPlan />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/nutritionist/meal-plans/:customerId"
+                    element={
+                        <ProtectedRoute allowedRoles={["nutritionist"]}>
+                            <CreateMealPlan />
                         </ProtectedRoute>
                     }
                 />
