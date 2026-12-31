@@ -1,0 +1,207 @@
+.nd-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 32px;
+    border-radius: var(--mm-radius-lg);
+    background: linear-gradient(120deg, #164c37 0%, #247b4d 58%, #3c9b68 100%);
+    color: #ffffff;
+    box-shadow: 0 14px 34px rgba(22, 76, 55, 0.22);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.nd-hero h1 {
+    margin: 0 0 8px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.nd-hero p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    max-width: 540px;
+}
+
+.nd-hero-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: var(--mm-radius-pill);
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.nd-hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nd-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.nd-stat-card {
+    background: var(--mm-surface);
+    border: 1px solid var(--mm-border);
+    border-radius: var(--mm-radius-md);
+    padding: 20px;
+    box-shadow: var(--mm-shadow-sm);
+}
+
+.nd-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.nd-stat-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--mm-text-secondary);
+}
+
+.nd-stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--mm-primary-tint);
+    color: var(--mm-primary);
+}
+
+.nd-stat-icon.mint {
+    background: var(--mm-accent-mint-bg);
+    color: #24785d;
+}
+
+.nd-stat-icon.amber {
+    background: var(--mm-accent-amber-bg);
+    color: #9f6416;
+}
+
+.nd-stat-icon.sky {
+    background: var(--mm-accent-sky-bg);
+    color: #2d5f9e;
+}
+
+.nd-stat-value {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--mm-text);
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.nd-stat-note {
+    font-size: 0.78rem;
+    color: var(--mm-text-muted);
+}
+
+.nd-main-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+}
+
+.nd-quick-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nd-quick-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: var(--mm-radius-sm);
+    background: var(--mm-bg-soft);
+    border: 1px solid var(--mm-border);
+    text-decoration: none;
+    color: var(--mm-text);
+    transition: border-color var(--mm-transition), transform var(--mm-transition), background var(--mm-transition);
+}
+
+.nd-quick-item:hover {
+    border-color: var(--mm-primary-light);
+    background: var(--mm-primary-tint);
+    transform: translateX(3px);
+}
+
+.nd-quick-item strong {
+    display: block;
+    font-size: 0.92rem;
+    margin-bottom: 2px;
+}
+
+.nd-quick-item span {
+    font-size: 0.79rem;
+    color: var(--mm-text-muted);
+}
+
+.nd-customer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--mm-border);
+}
+
+.nd-customer-row:last-child {
+    border-bottom: none;
+}
+
+.nd-customer-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.nd-customer-left strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--mm-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nd-customer-left small {
+    display: block;
+    font-size: 0.79rem;
+    color: var(--mm-text-muted);
+}
+
+@media (max-width: 1120px) {
+    .nd-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nd-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .nd-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nd-hero {
+        padding: 22px;
+    }
+}
