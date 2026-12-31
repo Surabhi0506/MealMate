@@ -1,0 +1,70 @@
+.sm-current-card {
+    display: grid;
+    grid-template-columns: 160px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    background: linear-gradient(135deg, #f4f8f3 0%, #ffffff 100%);
+    border: 1px solid var(--mm-border-strong);
+    margin-bottom: 26px;
+}
+
+.sm-current-thumb {
+    width: 160px;
+    height: 112px;
+    border-radius: var(--mm-radius-sm);
+    object-fit: cover;
+    display: block;
+}
+
+.sm-current-info h2 {
+    margin: 6px 0 6px;
+    font-size: 1.2rem;
+    color: var(--mm-text);
+}
+
+.sm-current-info p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--mm-text-secondary);
+}
+
+.sm-filter-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.sm-filter-bar .mm-input {
+    max-width: 300px;
+}
+
+.sm-filter-bar .mm-select {
+    max-width: 190px;
+}
+
+.sm-alt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.sm-alt-placeholder {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+    .sm-current-card {
+        grid-template-columns: 1fr;
+    }
+
+    .sm-current-thumb {
+        width: 100%;
+        height: 170px;
+    }
+
+    .sm-alt-grid {
+        grid-template-columns: 1fr;
+    }
+}

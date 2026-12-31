@@ -132,7 +132,18 @@ function Review() {
             }
 
             sessionStorage.setItem("profileCompleted", "true");
-            sessionStorage.setItem("mealMateProfile", JSON.stringify(data.profile));
+            // Cache only non-sensitive fields (backend PUT /api/profile uses RETURNING *)
+            const returned = data.profile || {};
+            sessionStorage.setItem(
+                "mealMateProfile",
+                JSON.stringify({
+                    target_weight: returned.target_weight ?? profileData.target_weight,
+                    goal_timeframe: returned.goal_timeframe ?? profileData.goal_timeframe,
+                    goal_reason: returned.goal_reason ?? profileData.goal_reason,
+                    meals_per_day: returned.meals_per_day ?? profileData.meals_per_day,
+                    avoided_ingredients: returned.avoided_ingredients ?? ""
+                })
+            );
 
             const savedUser = JSON.parse(
                 sessionStorage.getItem("mealMateUser") || "{}"
@@ -146,8 +157,12 @@ function Review() {
                 })
             );
 
-            alert("Your profile has been saved successfully!");
-            navigate("/");
+            sessionStorage.removeItem("profilePersonalInfo");
+            sessionStorage.removeItem("profileGoals");
+            sessionStorage.removeItem("profileDietary");
+            sessionStorage.removeItem("profilePreferences");
+
+            navigate("/customer/dashboard");
 
         } catch (error) {
             console.error("Profile saving error:", error);

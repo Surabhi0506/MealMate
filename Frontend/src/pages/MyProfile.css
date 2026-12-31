@@ -1,0 +1,54 @@
+.mp-header-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(135deg, #f4f8f3 0%, #ffffff 100%);
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.mp-user-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.mp-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--mm-primary) 0%, #3b9664 100%);
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(36, 123, 77, 0.22);
+    flex-shrink: 0;
+}
+
+.mp-user-row h2 {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    color: var(--mm-text);
+}
+
+.mp-user-row p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--mm-text-secondary);
+}
+
+.mp-section-card {
+    margin-bottom: 20px;
+}
+
+.mp-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
