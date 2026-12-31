@@ -1,4 +1,3 @@
-
 const jwt = require("jsonwebtoken");
 
 // Verify user token
@@ -24,7 +23,7 @@ const verifyToken = (req, res, next) => {
 
         next();
 
-    } catch (error) {
+    } catch {
         return res.status(401).json({
             success: false,
             message: "Invalid or expired token"
@@ -44,7 +43,20 @@ const verifyCustomer = (req, res, next) => {
     next();
 };
 
+// Allow only nutritionists
+const verifyNutritionist = (req, res, next) => {
+    if (req.user.role !== "nutritionist") {
+        return res.status(403).json({
+            success: false,
+            message: "Access denied. Nutritionists only."
+        });
+    }
+
+    next();
+};
+
 module.exports = {
     verifyToken,
-    verifyCustomer
+    verifyCustomer,
+    verifyNutritionist
 };

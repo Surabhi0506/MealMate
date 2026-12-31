@@ -1,10 +1,36 @@
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { apiRequest } from "../utils/api";
 import "./ForgotPassword.css";
 
 function ForgotPassword() {
-    const handleSubmit = (e) => {
+    const [email, setEmail] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setError("");
+        setSuccess("");
+
+        try {
+            setLoading(true);
+            const data = await apiRequest("/api/auth/forgot-password", {
+                method: "POST",
+                auth: false,
+                body: { email: email.trim() }
+            });
+            setSuccess(
+                data.message ||
+                    "If an account exists with this email, a password reset link has been sent."
+            );
+        } catch (err) {
+            setError(err.message || "Unable to send password reset email.");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -95,16 +121,31 @@ function ForgotPassword() {
                                     type="email"
                                     id="forgot-email"
                                     placeholder="Enter your email address"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
                                     required
                                 />
 
                             </div>
 
+                            {error && (
+                                <p style={{ color: "#c84257", fontSize: "0.9rem", marginBottom: "12px" }}>
+                                    {error}
+                                </p>
+                            )}
+
+                            {success && (
+                                <p style={{ color: "#24785d", fontSize: "0.9rem", marginBottom: "12px" }}>
+                                    {success}
+                                </p>
+                            )}
+
                             <button
                                 type="submit"
                                 className="forgot-submit-button"
+                                disabled={loading}
                             >
-                                Send Reset Link
+                                {loading ? "Sending..." : "Send Reset Link"}
                             </button>
 
                         </form>

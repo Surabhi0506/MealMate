@@ -8,27 +8,65 @@ function Signup() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [role, setRole] = useState("customer");
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
     const navigate = useNavigate();
 
-    const handleSignup = (e) => {
+    const handleSignup = async (e) => {
         e.preventDefault();
 
-        const userData = {
-            name,
-            email,
-            password
-        };
+        setError("");
+        setLoading(true);
 
-        sessionStorage.setItem(
-            "mealMateUser",
-            JSON.stringify(userData)
-        );
+        try {
+            const response = await fetch(
+                "http://localhost:5000/api/auth/register",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password,
+                        role
+                    })
+                }
+            );
 
-        // New account starts profile creation
-        sessionStorage.removeItem("profileCompleted");
+            const data = await response.json();
 
-        navigate("/profile/personal-info");
+            if (!response.ok) {
+                throw new Error(data.message || "Registration failed");
+            }
+
+            sessionStorage.setItem("token", data.token);
+            sessionStorage.setItem(
+                "mealMateUser",
+                JSON.stringify(data.user)
+            );
+
+            sessionStorage.removeItem("profileCompleted");
+
+            if (role === "customer") {
+                navigate("/profile/personal-info");
+            } else {
+                sessionStorage.setItem(
+                    "nutritionistId",
+                    data.nutritionistId
+                );
+
+                navigate("/nutritionist/dashboard");
+            }
+
+        } catch (error) {
+            setError(error.message || "Something went wrong");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -88,7 +126,7 @@ function Signup() {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
-                                minLength="6"
+                                minLength="8"
                             />
 
                             <button
@@ -105,14 +143,33 @@ function Signup() {
                             </button>
                         </div>
 
+                        <label htmlFor="role">Register as</label>
+                        <select
+                            id="role"
+                            value={role}
+                            onChange={(e) => setRole(e.target.value)}
+                            required
+                        >
+                            <option value="customer">Customer</option>
+                            <option value="nutritionist">Nutritionist</option>
+                        </select>
+
+                        {error && (
+                            <p className="signup-error">{error}</p>
+                        )}
+
                         <div className="signup-button-container">
 
                             <Link to="/" className="back-home">
                                 ← Back to Home
                             </Link>
 
-                            <button type="submit" className="signup-button">
-                                Create Account
+                            <button
+                                type="submit"
+                                className="signup-button"
+                                disabled={loading}
+                            >
+                                {loading ? "Creating Account..." : "Create Account"}
                             </button>
 
                         </div>

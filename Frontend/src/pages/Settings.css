@@ -1,0 +1,58 @@
+.st-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.st-kv {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.st-kv-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: var(--mm-radius-sm);
+    background: var(--mm-bg-soft);
+    border: 1px solid var(--mm-border);
+    gap: 12px;
+}
+
+.st-kv-row span {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--mm-text-muted);
+}
+
+.st-kv-row strong {
+    font-size: 0.92rem;
+    color: var(--mm-text);
+    text-align: right;
+}
+
+.st-danger-card {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-color: #f3cdd4;
+    background: linear-gradient(135deg, #fffafb 0%, #ffffff 100%);
+}
+
+.st-danger-card p {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: var(--mm-text-secondary);
+}
+
+@media (max-width: 900px) {
+    .st-grid {
+        grid-template-columns: 1fr;
+    }
+}

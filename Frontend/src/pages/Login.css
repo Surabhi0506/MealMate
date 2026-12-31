@@ -59,6 +59,12 @@
     margin: 0 0 48px;
 }
 
+.login-error {
+    color: #d9534f;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
 /* LOGIN AND SIGNUP TOGGLE */
 .login-toggle {
     width: 100%;

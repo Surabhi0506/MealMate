@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Review.css";
 
@@ -24,6 +25,8 @@ function display(value) {
 
 function Review() {
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
 
     const personal = getSavedData("profilePersonalInfo");
     const goals = getSavedData("profileGoals");
@@ -78,29 +81,84 @@ function Review() {
         }
     ];
 
-    const handleCreateProfile = () => {
-        const completeProfile = {
-            personalInfo: personal,
-            goals,
-            dietary,
-            foodPreferences: preferences
+    const handleCreateProfile = async () => {
+        setError("");
+
+        const token = sessionStorage.getItem("token");
+
+        if (!token) {
+            setError("Your session has expired. Please log in again.");
+            return;
+        }
+
+        const profileData = {
+            age: Number(personal.age),
+            gender: personal.gender,
+            height: Number(personal.height),
+            weight: Number(personal.currentWeight),
+            activity_level: personal.activityLevel,
+
+            goal: "Weight Loss",
+            target_weight: Number(goals.targetWeight),
+            goal_timeframe: goals.timeframe,
+            goal_reason: goals.reason,
+
+            diet_type: dietary.dietaryType,
+            preferred_cuisines: dietary.cuisines,
+            meals_per_day: dietary.mealsPerDay,
+
+            likes: preferences.favouriteFoods,
+            dislikes: preferences.dislikedFoods,
+            allergies: preferences.foodAllergies,
+            avoided_ingredients: preferences.avoidedIngredients
         };
 
-        sessionStorage.setItem(
-            "mealMateProfile",
-            JSON.stringify(completeProfile)
-        );
+        try {
+            setLoading(true);
 
-        sessionStorage.setItem("profileCompleted", "true");
+            const response = await fetch("http://localhost:5000/api/profile/", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify(profileData)
+            });
 
-        alert("Your profile details have been saved successfully!");
-        navigate("/");
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to save profile.");
+            }
+
+            sessionStorage.setItem("profileCompleted", "true");
+            sessionStorage.setItem("mealMateProfile", JSON.stringify(data.profile));
+
+            const savedUser = JSON.parse(
+                sessionStorage.getItem("mealMateUser") || "{}"
+            );
+
+            sessionStorage.setItem(
+                "mealMateUser",
+                JSON.stringify({
+                    ...savedUser,
+                    profile_completed: true
+                })
+            );
+
+            alert("Your profile has been saved successfully!");
+            navigate("/");
+
+        } catch (error) {
+            console.error("Profile saving error:", error);
+            setError(error.message);
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
         <div className="review-page">
-
-            {/* Navbar */}
             <nav className="review-navbar">
                 <div className="review-logo">MealMate</div>
 
@@ -119,8 +177,6 @@ function Review() {
             </nav>
 
             <div className="review-main">
-
-                {/* Left Image */}
                 <div className="review-image-section">
                     <img
                         src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85"
@@ -128,23 +184,13 @@ function Review() {
                     />
                 </div>
 
-                {/* Right Content */}
                 <div className="review-content-section">
-
                     <div className="review-container">
 
-                        {/* Progress Tracker */}
                         <div className="review-progress">
-
                             <div className="review-progress-line"></div>
 
-                            {[
-                                "Personal Info",
-                                "Goals",
-                                "Dietary",
-                                "Preferences",
-                                "Review"
-                            ].map((step, index) => (
+                            {["Personal Info", "Goals", "Dietary", "Preferences", "Review"].map((step, index) => (
                                 <div
                                     className={`review-step ${index === 4 ? "active" : "completed"}`}
                                     key={step}
@@ -155,10 +201,8 @@ function Review() {
                                     <span>{step}</span>
                                 </div>
                             ))}
-
                         </div>
 
-                        {/* Heading */}
                         <div className="review-heading">
                             <h1>Review Your Details</h1>
                             <p>
@@ -166,15 +210,12 @@ function Review() {
                             </p>
                         </div>
 
-                        {/* Summary Cards */}
                         <div className="review-cards-grid">
-
                             {profileSections.map((section) => (
                                 <div
                                     className={`review-card ${section.title === "Food Preferences" ? "food-review-card" : ""}`}
                                     key={section.title}
                                 >
-
                                     <div className="review-card-heading">
                                         <div className="review-card-title">
                                             <span className="review-card-icon">
@@ -201,18 +242,21 @@ function Review() {
                                             </p>
                                         ))}
                                     </div>
-
                                 </div>
                             ))}
-
                         </div>
 
-                        {/* Bottom Buttons */}
-                        <div className="review-navigation">
+                        {error && (
+                            <p style={{ color: "red", marginTop: "15px" }}>
+                                {error}
+                            </p>
+                        )}
 
+                        <div className="review-navigation">
                             <button
                                 className="review-back-button"
                                 onClick={() => navigate("/profile/preferences")}
+                                disabled={loading}
                             >
                                 <span>←</span> Back
                             </button>
@@ -220,17 +264,16 @@ function Review() {
                             <button
                                 className="review-create-button"
                                 onClick={handleCreateProfile}
+                                disabled={loading}
                             >
-                                <span>✓</span> Create My Profile
+                                <span>✓</span>
+                                {loading ? "Saving..." : "Create My Profile"}
                             </button>
-
                         </div>
 
                     </div>
 
-                    {/* Green Decoration */}
                     <div className="review-decoration"></div>
-
                 </div>
             </div>
         </div>
